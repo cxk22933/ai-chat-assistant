@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: ai_demo
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+  # Spring Boot 应用
+  demo:
+    build: .
+    container_name: demo
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    restart: always
+
+volumes:
+  mysql_data:

@@ -1,0 +1,6 @@
+POST http://localhost:8080/api/chat/send
+Content-Type: application/json
+
+{
+  "message": "你好，请用一句话介绍你自己"
+}
